@@ -1,0 +1,186 @@
+#: import utils kivy.utils
+<PracticeLayout>:
+    canvas.before:
+        Color: 
+            rgba: utils.get_color_from_hex('#cececeff')
+        Rectangle:
+            size: self.size
+            pos: self.pos
+    
+    BoxLayout:
+        orientation: 'vertical'
+        size: root.width, root.height
+        
+        TextInput:
+            id: cal
+            text: '0'
+            halign: 'right'
+            size_hint: (1, .20)
+            font_size: 65
+        
+        
+        GridLayout:
+            rows: 5
+            cols: 4
+            spacing: 3
+            Button:
+                text: '%'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#f0f0f0')
+                background_normal: ''
+                on_press: root.percentage()
+            Button:
+                id: clear
+                text: 'C'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#f0f0f0')
+                background_normal: ''
+                on_press: root.clear()
+            Button:
+                text: u'\u00AB' #backspace <<
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#f0f0f0')
+                background_normal: ''
+                on_press: root.backspace()
+            Button:
+                text: '÷'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#f0f0f0')
+                background_normal: ''
+                on_press: root.operation('/')
+            Button:
+                text: '7'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#ffffffff')
+                background_normal: ''
+                on_press: root.numpress(7)
+            Button:
+                text: '8'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#ffffffff')
+                background_normal: ''
+                on_press: root.numpress(8)
+            Button:
+                text: '9'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#ffffffff')
+                background_normal: ''
+                on_press: root.numpress(9)
+            Button:
+                text: 'X'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#f0f0f0')
+                background_normal: ''
+                on_press: root.operation('*')
+            Button:
+                text: '4'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#ffffffff')
+                background_normal: ''
+                on_press: root.numpress(4)
+            Button:
+                text: '5'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#ffffffff')
+                background_normal: ''
+                on_press: root.numpress(5)
+            Button:
+                text: '6'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_normal: ''
+                background_color: utils.get_color_from_hex('#ffffffff')
+                on_press: root.numpress(6)
+            Button:
+                text: '—'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#f0f0f0')
+                background_normal: ''
+                on_press: root.operation('-')
+            Button:
+                text: '1'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_normal: ''
+                background_color: utils.get_color_from_hex('#ffffffff')
+                on_press: root.numpress(1)
+            Button:
+                text: '2'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#ffffffff')
+                background_normal: ''
+                on_press: root.numpress(2)
+            Button:
+                text: '3'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#ffffffff')
+                background_normal: ''
+                on_press: root.numpress(3)
+            Button:
+                text: '+'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#f0f0f0')
+                background_normal: ''
+                on_press: root.operation('+')
+            Button:
+                text: '+/-'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#f0f0f0')
+                background_normal: ''
+                on_press: root.posneg()
+            Button:
+                text: '0'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_normal: ''
+                background_color: utils.get_color_from_hex('#ffffffff')
+                on_press: root.numpress(0)
+            Button:
+                text: '.'
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#f0f0f0')
+                background_normal: ''
+                on_press: root.dot()
+            Button:
+                text: '='
+                font_size: 32
+                size_hint: (.2, .2)
+                color: utils.get_color_from_hex('#000000ff')
+                background_color: utils.get_color_from_hex('#f0f0f0')
+                background_normal: ''
+                on_press: root.equal()
